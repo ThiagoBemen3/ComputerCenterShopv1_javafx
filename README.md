@@ -280,6 +280,34 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 
 ## Ús responsable d'IA
 
+
+
+### RA2-ISSUE-08 · Tancament de recursos
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Alex**
+- Problema inicial: **`disconnect()` tancava la connexió, però `conn` conservava la referència a la connexió tancada.**
+- Decisió aplicada: **assignar `null` a `conn` un cop `close()` acaba correctament. Així es pot cridar `disconnect()` més d'un cop sense tornar a tancar la connexió.**
+- Canvis fets: **hem actualitzat `disconnect()` a `src/dao/ProductDaoImplJDBC.java`. Les consultes de la issue 07 ja fan servir `try-with-resources` per tancar el `PreparedStatement` i el `ResultSet`.**
+- Prova realitzada: **amb H2 en memòria, hem cridat `disconnect()` dues vegades seguides sense error. Una consulta amb la connexió tancada ha donat el missatge «Connexio no disponible. Revisa RA2-ISSUE-02.». Després de reconnectar i inicialitzar l'esquema, la consulta ha tornat a mostrar els tres productes inicials.**
+- Evidència: **pendent de captura**
+- *Commit* o *pull request*: [**7bd6c44**](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5)
+- Explicació individual: **[Alex: ...]**
+- Ús d'IA, si n'hi ha hagut: **[]**
+
+## Proves que hem de poder repetir
+
+| Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
+| --- | --- | --- | --- |
+| Tancament i reconnexió | Connectar a H2, cridar `disconnect()` dues vegades, provar una consulta i tornar a connectar | El segon tancament acaba sense error. La consulta amb la connexió tancada falla de manera controlada. Després de reconnectar i inicialitzar l'esquema, la consulta torna a funcionar. | **Pendent de captura** |
+
+## Decisions i dubtes de l'equip
+
+| Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
+| --- | --- | --- | --- | --- |
+| 2026-12-01 | RA2-ISSUE-08 | Què fem amb `conn` després de tancar la connexió? | Assignem `null` a `conn` un cop `close()` acaba correctament. | [7bd6c44](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5) |
+
+
 ## Abans de donar la pràctica per preparada
 
 - [ ] Els *issues* P0 tenen un resultat comprovat o una incidència explicada.
