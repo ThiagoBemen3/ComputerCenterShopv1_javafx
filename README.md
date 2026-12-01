@@ -260,10 +260,10 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 - Decisió aplicada: **ordenar l'inventari per nom amb `ORDER BY name` i fer servir `PreparedStatement` per passar el nom com a paràmetre a la cerca. Les dues consultes fan servir `mapProduct()` per convertir les files en objectes `Product`. Si el nom no existeix, la cerca retorna `null`.**
 - Canvis fets: **a `src/dao/ProductDaoImplJDBC.java`, `getInventory()` recorre el `ResultSet` i afegeix cada producte a la llista. `findProductByName()` consulta un producte pel seu nom. `mapProduct()` recupera l'identificador, el nom, el preu majorista, la disponibilitat i l'estoc.**
 - Prova realitzada: **amb H2 en memòria, l'inventari inicial mostra `RAM 32GB`, `SSD 1TB` i `Teclat mecanic` en aquest ordre. En una prova separada, la cerca de `RAM 32GB` ha retornat l'ID 2, l'estoc 3, el preu majorista de 90,50 € i la disponibilitat activa. La cerca de `Inexistent` ha retornat `null`. Amb el codi de la issue 06 incorporat, `Ra2JdbcDemo` mostra l'inventari inicial, supera el pas d'eliminació i s'atura a «RA2-ISSUE-09 pendent».**
-- Evidència: **[enllaç a la captura]**
-- *Commit* o *pull request*: **[pendent de commit]**
-- Explicació individual: **[nom i explicació]**
-- Ús d'IA, si n'hi ha hagut: **[completar segons l'ús real]**
+- Evidència: **[captura de l'aplicació](evidencies/captura_evidencia_issue07.png)**
+- *Commit* o *pull request*: **[9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c)**
+- Explicació individual: **[Alex]**
+- Ús d'IA, si n'hi ha hagut: **[]**
 
 ## Proves que hem de poder repetir
 
@@ -276,7 +276,7 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 
 | Data | Issue | Dubte | Decisió | Referència |
 | --- | --- | --- | --- | --- |
-| 2026-12-01 | RA2-ISSUE-07 | Què ha de passar si el nom cercat no existeix? | Retornem `null` quan `ResultSet.next()` indica que no hi ha cap fila. | **[enllaç al commit]** |
+| 2026-12-01 | RA2-ISSUE-07 | Què ha de passar si el nom cercat no existeix? | Retornem `null` quan `ResultSet.next()` indica que no hi ha cap fila. | **[9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c)** |
 
 ## Ús responsable d'IA
 
