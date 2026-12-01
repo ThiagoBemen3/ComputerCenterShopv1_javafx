@@ -50,7 +50,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 - [X] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [X] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [X] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
-- [ ] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
+- [X] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustesa JDBC
 
@@ -250,6 +250,35 @@ Hem utilitzat ia per la aplicacio de preparedStatement
 El nivell previst és **IA-1**: podeu usar eines d'IA com a suport per entendre conceptes, formular hipòtesis o revisar una explicació. No substitueixen les proves del projecte ni l'explicació individual.
 
 Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu contrastat amb el projecte i quina decisió final heu pres. No enganxeu una resposta d'IA com si fos una prova de funcionament.
+
+
+### RA2-ISSUE-07 · Consultes i resultats
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Alex**
+- Problema inicial: **`getInventory()`, `findProductByName()` i `mapProduct()` estaven pendents. `Ra2JdbcDemo` s'aturava quan intentava mostrar l'inventari inicial.**
+- Decisió aplicada: **ordenar l'inventari per nom amb `ORDER BY name` i fer servir `PreparedStatement` per passar el nom com a paràmetre a la cerca. Les dues consultes fan servir `mapProduct()` per convertir les files en objectes `Product`. Si el nom no existeix, la cerca retorna `null`.**
+- Canvis fets: **a `src/dao/ProductDaoImplJDBC.java`, `getInventory()` recorre el `ResultSet` i afegeix cada producte a la llista. `findProductByName()` consulta un producte pel seu nom. `mapProduct()` recupera l'identificador, el nom, el preu majorista, la disponibilitat i l'estoc.**
+- Prova realitzada: **amb H2 en memòria, l'inventari inicial mostra `RAM 32GB`, `SSD 1TB` i `Teclat mecanic` en aquest ordre. En una prova separada, la cerca de `RAM 32GB` ha retornat l'ID 2, l'estoc 3, el preu majorista de 90,50 € i la disponibilitat activa. La cerca de `Inexistent` ha retornat `null`. Amb el codi de la issue 06 incorporat, `Ra2JdbcDemo` mostra l'inventari inicial, supera el pas d'eliminació i s'atura a «RA2-ISSUE-09 pendent».**
+- Evidència: **[enllaç a la captura]**
+- *Commit* o *pull request*: **[pendent de commit]**
+- Explicació individual: **[nom i explicació]**
+- Ús d'IA, si n'hi ha hagut: **[completar segons l'ús real]**
+
+## Proves que hem de poder repetir
+
+| Prova | Passos | Resultat comprovat | Evidència |
+| --- | --- | --- | --- |
+| Consulta de l'inventari | Executar `Ra2JdbcDemo` amb una base H2 en memòria | Es mostren els tres productes inicials ordenats per nom. La demo continua fins a «RA2-ISSUE-09 pendent». | **[enllaç]** |
+| Cerca per nom | Inicialitzar l'esquema i cridar `findProductByName("RAM 32GB")` i `findProductByName("Inexistent")` | La primera cerca retorna el producte amb les seves dades i la segona retorna `null`. | **[enllaç]** |
+
+## Decisions i dubtes de l'equip
+
+| Data | Issue | Dubte | Decisió | Referència |
+| --- | --- | --- | --- | --- |
+| 2026-12-01 | RA2-ISSUE-07 | Què ha de passar si el nom cercat no existeix? | Retornem `null` quan `ResultSet.next()` indica que no hi ha cap fila. | **[enllaç al commit]** |
+
+## Ús responsable d'IA
 
 ## Abans de donar la pràctica per preparada
 

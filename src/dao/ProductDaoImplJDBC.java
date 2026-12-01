@@ -9,6 +9,7 @@ import java.sql.SQLFeatureNotSupportedException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
+import model.Amount;
 import model.Product;
 
 public class ProductDaoImplJDBC implements ProductDao {
@@ -72,14 +73,26 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public ArrayList<Product> getInventory() throws SQLException {
-		// TODO RA2-ISSUE-07: executar SELECT ordenat i convertir cada fila en Product amb mapProduct().
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
+		String sql = "SELECT id, name, wholesaler_price, available, stock FROM products ORDER BY name";
+		ArrayList<Product> inventory = new ArrayList<>();
+		try (PreparedStatement statement = requireConnection().prepareStatement(sql);
+				ResultSet resultSet = statement.executeQuery()) {
+			while (resultSet.next()) {
+				inventory.add(mapProduct(resultSet));
+			}
+		}
+		return inventory;
 	}
 
 	@Override
 	public Product findProductByName(String name) throws SQLException {
-		// TODO RA2-ISSUE-07: buscar per nom amb PreparedStatement i retornar null si no hi ha resultat.
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
+		String sql = "SELECT id, name, wholesaler_price, available, stock FROM products WHERE name = ?";
+		try (PreparedStatement statement = requireConnection().prepareStatement(sql)) {
+			statement.setString(1, name);
+			try (ResultSet resultSet = statement.executeQuery()) {
+				return resultSet.next() ? mapProduct(resultSet) : null;
+			}
+		}
 	}
 
 	@Override
@@ -137,8 +150,11 @@ public class ProductDaoImplJDBC implements ProductDao {
 	}
 
 	private Product mapProduct(ResultSet resultSet) throws SQLException {
-		// TODO RA2-ISSUE-07: crear Product amb name, wholesaler_price, available, stock i assignar id.
-		throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
+		Product product = new Product(resultSet.getString("name"),
+				new Amount(resultSet.getDouble("wholesaler_price")),
+				resultSet.getBoolean("available"), resultSet.getInt("stock"));
+		product.setId(resultSet.getInt("id"));
+		return product;
 	}
 
 	private SQLFeatureNotSupportedException pending(String message) {
