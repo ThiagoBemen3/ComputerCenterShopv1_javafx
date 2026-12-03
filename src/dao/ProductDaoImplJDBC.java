@@ -135,8 +135,44 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public void registerStockChange(String name, int unitsToAdd) throws SQLException {
-		// TODO RA2-ISSUE-09: desactivar autoCommit, actualitzar estoc, inserir historial, commit o rollback.
-		throw pending("RA2-ISSUE-09 pendent: implementa transaccio commit/rollback.");
+		Connection connection = requireConnection();
+		boolean previousAutoCommit = connection.getAutoCommit();
+		connection.setAutoCommit(false);
+		try {
+			Product product = findProductByName(name);
+			if (product == null) {
+				throw new SQLException("No existeix cap producte amb el nom '" + name + "'.");
+			}
+
+			int newStock = product.getStock() + unitsToAdd;
+			if (newStock < 0) {
+				throw new SQLException("L'estoc de '" + name + "' no pot quedar negatiu (estoc actual: "
+						+ product.getStock() + ").");
+			}
+
+			String updateSql = "UPDATE products SET stock = ?, available = ? WHERE id = ?";
+			try (PreparedStatement statement = connection.prepareStatement(updateSql)) {
+				statement.setInt(1, newStock);
+				statement.setBoolean(2, newStock > 0);
+				statement.setInt(3, product.getId());
+				statement.executeUpdate();
+			}
+
+			String historySql = "INSERT INTO inventory_history(product_id, action, quantity) VALUES (?, ?, ?)";
+			try (PreparedStatement statement = connection.prepareStatement(historySql)) {
+				statement.setInt(1, product.getId());
+				statement.setString(2, unitsToAdd > 0 ? "ENTRADA" : "SORTIDA");
+				statement.setInt(3, Math.abs(unitsToAdd));
+				statement.executeUpdate();
+			}
+
+			connection.commit();
+		} catch (SQLException | RuntimeException e) {
+			connection.rollback();
+			throw e;
+		} finally {
+			connection.setAutoCommit(previousAutoCommit);
+		}
 	}
 
 	@Override
