@@ -8,7 +8,7 @@
 - Repositori compartit: **https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx**
 - Branca de treball habitual: **main**
 - Data d'inici: **2026-11-12**
-- Última actualització: **2026-11-24**
+- Última actualització: **2026-12-03**
 
 ## Propòsit del projecte
 
@@ -54,8 +54,8 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M3 · Robustesa JDBC
 
-- [ ] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
-- [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
+- [X] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
+- [X] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
@@ -92,26 +92,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[enllaç a la captura]**
 - *Commit* o *pull request*: **[6ab72bd](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/6ab72bd61835367dd467fff59b32ce0fe93a941d)**
 - Explicació individual: **[Thiago: ...]**
-- Ús d'IA, si n'hi ha hagut:
-
-## Proves que hem de poder repetir
-
-| Arrencada del projecte | Executar `Ra2JdbcDemo` amb la configuració per defecte | La connexió s'obre i es crea la base de dades. El programa s'atura a «RA2-ISSUE-03 pendent» | **[enllaç]** |
-| Operació de modificació | Pendent (RA2-ISSUE-04, 05 i 06) | Pendent | Pendent |
-| Consulta de dades | Pendent (RA2-ISSUE-07) | Pendent | Pendent |
-| Cas d'error controlat | Base de dades ja creada. Executar amb `-Dcomputercenter.db.password=dolenta` | «Wrong user name or password [28000-224]». El programa mostra l'error i acaba sense excepció | **[enllaç]** |
-| Operació agrupada o transacció | Pendent (RA2-ISSUE-09) | Pendent | Pendent |
-
-## Decisions i dubtes de l'equip
-
-| 2026-11-19 | RA2-ISSUE-02 | Cal carregar el driver d'H2 amb `Class.forName`? | 
-| No cal: el driver es registra sol i `DriverManager` el troba per la URL `jdbc:h2:` |
-| [6ab72bd](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/6ab72bd61835367dd467fff59b32ce0fe93a941d) |
-
-## Ús responsable d'IA
-
-No hem utilitzat en aquesta issue.
-
+- Ús d'IA, si n'hi ha hagut: **No hem utilitzat en aquesta issue.**
 
 ### RA2-ISSUE-03 · Estructura relacional
 
@@ -124,27 +105,7 @@ No hem utilitzat en aquesta issue.
 - Evidència: **[captura](evidencies/captura%20evidencia%20Issue03.png)**
 - *Commit* o *pull request*: **[92304de](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/92304de57e831ead2ae4dcb1a52a7bf6cd94efc1) i [47daf07](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/47daf078aa78224fbcd749c3fbde0a5dc0449d41)**
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
-- Ús d'IA, si n'hi ha hagut: **[completeu]**
-
-## Proves que hem de poder repetir
-
-| Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
-| --- | --- | --- | --- |
-| Arrencada del projecte | Executar `Ra2JdbcDemo` amb la configuració per defecte | La connexió s'obre i es creen les taules. El programa s'atura a «RA2-ISSUE-07 pendent» | **[enllaç]** |
-| Operació de modificació | Pendent (RA2-ISSUE-04, 05 i 06) | Pendent | Pendent |
-| Consulta de dades | Pendent (RA2-ISSUE-07) | Pendent | Pendent |
-| Cas d'error controlat | Base de dades ja creada. Executar amb `-Dcomputercenter.db.password=dolenta` | «Wrong user name or password [28000-224]». El programa mostra l'error i acaba sense excepció | **[enllaç]** |
-| Operació agrupada o transacció | Pendent (RA2-ISSUE-09) | Pendent | Pendent |
-
-## Decisions i dubtes de l'equip
-
-| Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
-| --- | --- | --- | --- | --- |
-| 2026-11-24 | RA2-ISSUE-03 | Com evitem duplicar productes si `initSchema()` s'executa més d'una vegada? | Comptem les files amb `SELECT COUNT(*)` i només inserim si la taula és buida | [92304de](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/92304de57e831ead2ae4dcb1a52a7bf6cd94efc1) |
-
-## Ús responsable d'IA
-
-No hem utilitzat a aquesta issue.
+- Ús d'IA, si n'hi ha hagut: **No hem utilitzat a aquesta issue.**
 
 ### RA2-ISSUE-04 · Inserció de dades
 
@@ -159,26 +120,6 @@ No hem utilitzat a aquesta issue.
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
 - Ús d'IA, si n'hi ha hagut: **[completeu]**
 
-## Proves que hem de poder repetir
-
-| Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
-| --- | --- | --- | --- |
-| Arrencada del projecte | Executar `Ra2JdbcDemo` amb la configuració per defecte | La connexió s'obre i es creen les taules. El programa s'atura a «RA2-ISSUE-07 pendent» | **[enllaç]** |
-| Operació de modificació | Inserció (RA2-ISSUE-04): afegir «GTA VI» (67.00, estoc 6) des de l'aplicació. Actualització i eliminació pendents (RA2-ISSUE-05 i 06) | El producte es desa i apareix en una consulta posterior amb `SELECT * FROM products` | **[captura](evidencies/issue04.png)** |
-| Consulta de dades | Pendent (RA2-ISSUE-07) | Pendent | Pendent |
-| Cas d'error controlat | Base de dades ja creada. Executar amb `-Dcomputercenter.db.password=dolenta` | «Wrong user name or password [28000-224]». El programa mostra l'error i acaba sense excepció | **[enllaç]** |
-| Operació agrupada o transacció | Pendent (RA2-ISSUE-09) | Pendent | Pendent |
-
-## Decisions i dubtes de l'equip
-
-| Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
-| --- | --- | --- | --- | --- |
-| 2026-11-26 | RA2-ISSUE-04 | Com evitem que un nom amb cometes o un valor de l'usuari trenqui la sentència o permeti injecció SQL? | Fem servir `PreparedStatement` amb `?` i assignem els valors amb `setString`, `setDouble`, `setBoolean` i `setInt` en lloc de concatenar-los | [2d94ca4](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/2d94ca49f92eceb7de36e5cf8d64b46ea1599d65) |
-
-## Ús responsable d'IA
-
-No hem fet us en aquest issue
-
 ### RA2-ISSUE-05 · Actualització d'estoc
 
 - Estat: **comprovat**
@@ -189,6 +130,9 @@ No hem fet us en aquest issue
 - Prova realitzada: **abans del canvi, a la consola d'H2, «RAM 32GB» tenia estoc 3 i estava disponible. Des de l'aplicació li hem posat estoc 0 amb el botó «Estoc». Després, amb l'aplicació tancada, la mateixa consulta (`SELECT name, stock, available FROM products`) mostra estoc 0 i `available` a `FALSE`, és a dir, no disponible.**
 - Evidència: **[abans](evidencies/Captura_evidencia_issue05_1.png) · [cambiant l'estoc](evidencies/Captura_evidencia_issue05_2.png) · [després](evidencies/Captura_evidencia_issue05_3.png)**
 - *Commit* o *pull request*: **[52eecf5](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/52eecf58e3d5b53aa555a080b000fe6f7cf6e7aa)**
+- Explicació individual: **[Alex: ...] [Thiago: ...]**
+- Ús d'IA, si n'hi ha hagut: **No hem fet us d'IA en aquesta issue**
+
 ### RA2-ISSUE-06 · Eliminació controlada
 
 - Estat: **comprovat**
@@ -200,57 +144,7 @@ No hem fet us en aquest issue
 - Evidència: **[captura de l'aplicació](evidencies/issue06_app.png)** · **[captura de la consulta](evidencies/issue06.png)**
 - *Commit* o *pull request*: **[260b10d](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/260b10d3de462c430706158e3dfd9beaa9cd924a)**
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
-- Ús d'IA, si n'hi ha hagut: **[completeu]**
-
-## Proves que hem de poder repetir
-
-| Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
-| --- | --- | --- | --- |
-| Arrencada del projecte | Executar `Ra2JdbcDemo` amb la configuració per defecte | La connexió s'obre i es creen les taules. El programa s'atura a «RA2-ISSUE-07 pendent» | **[enllaç]** |
-| Operació de modificació | Inserció (RA2-ISSUE-04): afegir «GTA VI» (67.00, estoc 6). Actualització (RA2-ISSUE-05): posar «RAM 32GB» a estoc 0. Eliminació pendent (RA2-ISSUE-06) | El producte inserit apareix a la consulta. Amb estoc 0 «RAM 32GB» queda no disponible | **[captura](evidencies/issue04.png)** · **[abans](evidencies/Captura_evidencia_issue05_1.png)** · **[després](evidencies/Captura_evidencia_issue05_3.png)** |
-| Operació de modificació | Inserció (RA2-ISSUE-04): afegir «GTA VI» des de l'aplicació. Eliminació (RA2-ISSUE-06): eliminar «SSD 1TB» des de l'aplicació. Actualització pendent (RA2-ISSUE-05) | «GTA VI» apareix a la consulta posterior. L'eliminació mostra «Files eliminades: 1» i «SSD 1TB» ja no surt a la consulta posterior | **[captura 04](evidencies/issue04.png)** · **[captura 06 app](evidencies/issue06_app.png)** · **[captura 06 consulta](evidencies/issue06.png)** |
-| Consulta de dades | Pendent (RA2-ISSUE-07) | Pendent | Pendent |
-| Cas d'error controlat | Base de dades ja creada. Executar amb `-Dcomputercenter.db.password=dolenta` | «Wrong user name or password [28000-224]». El programa mostra l'error i acaba sense excepció | **[enllaç]** |
-| Operació agrupada o transacció | Pendent (RA2-ISSUE-09) | Pendent | Pendent |
-
-## Decisions i dubtes de l'equip
-
-| Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
-| --- | --- | --- | --- | --- |
-| 2026-11-26 | RA2-ISSUE-05 | Com fem que un producte sense estoc quedi com a no disponible? | Actualitzem `available` a la mateixa sentència amb el valor `newStock > 0` | [52eecf5](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/52eecf58e3d5b53aa555a080b000fe6f7cf6e7aa) |
-
-## Ús responsable d'IA
-
-No hem fet us d'IA en aquesta issue
-| 2026-11-26 | RA2-ISSUE-06 | Què passa si eliminem un producte que té historial a `inventory_history`? | La clau forana no ho permet (error 23503). Capturem aquest error i llancem un missatge que explica per què no es pot eliminar; el producte no s'esborra | [260b10d](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/260b10d3de462c430706158e3dfd9beaa9cd924a) |
-
-## Ús responsable d'IA
-
-Hem utilitzat ia per la aplicacio de preparedStatement
-
-## Proves que hem de poder repetir
-
-| Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
-| --- | --- | --- | --- |
-| Arrencada del projecte | **[completeu]** | **[completeu]** | **[enllaç]** |
-| Operació de modificació | **[completeu]** | **[completeu]** | **[enllaç]** |
-| Consulta de dades | **[completeu]** | **[completeu]** | **[enllaç]** |
-| Cas d'error controlat | **[completeu]** | **[completeu]** | **[enllaç]** |
-| Operació agrupada o transacció | **[completeu]** | **[completeu]** | **[enllaç]** |
-
-
-## Decisions i dubtes de l'equip
-
-| Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
-| --- | --- | --- | --- | --- |
-| **[AAAA-MM-DD]** | **[RA2-ISSUE-XX]** | **[completeu]** | **[completeu]** | **[enllaç]** |
-
-## Ús responsable d'IA
-
-El nivell previst és **IA-1**: podeu usar eines d'IA com a suport per entendre conceptes, formular hipòtesis o revisar una explicació. No substitueixen les proves del projecte ni l'explicació individual.
-
-Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu contrastat amb el projecte i quina decisió final heu pres. No enganxeu una resposta d'IA com si fos una prova de funcionament.
-
+- Ús d'IA, si n'hi ha hagut: **Hem utilitzat ia per la aplicacio de preparedStatement**
 
 ### RA2-ISSUE-07 · Consultes i resultats
 
@@ -261,26 +155,9 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 - Canvis fets: **a `src/dao/ProductDaoImplJDBC.java`, `getInventory()` recorre el `ResultSet` i afegeix cada producte a la llista. `findProductByName()` consulta un producte pel seu nom. `mapProduct()` recupera l'identificador, el nom, el preu majorista, la disponibilitat i l'estoc.**
 - Prova realitzada: **amb H2 en memòria, l'inventari inicial mostra `RAM 32GB`, `SSD 1TB` i `Teclat mecanic` en aquest ordre. En una prova separada, la cerca de `RAM 32GB` ha retornat l'ID 2, l'estoc 3, el preu majorista de 90,50 € i la disponibilitat activa. La cerca de `Inexistent` ha retornat `null`. Amb el codi de la issue 06 incorporat, `Ra2JdbcDemo` mostra l'inventari inicial, supera el pas d'eliminació i s'atura a «RA2-ISSUE-09 pendent».**
 - Evidència: **[captura de l'aplicació](evidencies/captura_evidencia_issue07.png)**
-- *Commit* o *pull request*: **[9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c)**
+- *Commit* o *pull request*: **[9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c243d7d9c8738c8141bb33346e53d6264b)**
 - Explicació individual: **[Alex]**
 - Ús d'IA, si n'hi ha hagut: **[]**
-
-## Proves que hem de poder repetir
-
-| Prova | Passos | Resultat comprovat | Evidència |
-| --- | --- | --- | --- |
-| Consulta de l'inventari | Executar `Ra2JdbcDemo` amb una base H2 en memòria | Es mostren els tres productes inicials ordenats per nom. La demo continua fins a «RA2-ISSUE-09 pendent». | **[evidencies/captura_evidencia_issue07proves.png]** |
-| Cerca per nom | Inicialitzar l'esquema i cridar `findProductByName("RAM 32GB")` i `findProductByName("Inexistent")` | La primera cerca retorna el producte amb les seves dades i la segona retorna `null`. | **[evidencies/captura_evidencia_issue07proves2.png] · [evidencies/captura_evidencia_issue07proves3.png]** |
-
-## Decisions i dubtes de l'equip
-
-| Data | Issue | Dubte | Decisió | Referència |
-| --- | --- | --- | --- | --- |
-| 2026-12-01 | RA2-ISSUE-07 | Què ha de passar si el nom cercat no existeix? | Retornem `null` quan `ResultSet.next()` indica que no hi ha cap fila. | **[9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c)** |
-
-## Ús responsable d'IA
-
-
 
 ### RA2-ISSUE-08 · Tancament de recursos
 
@@ -291,24 +168,55 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 - Canvis fets: **hem actualitzat `disconnect()` a `src/dao/ProductDaoImplJDBC.java`. Les consultes de la issue 07 ja fan servir `try-with-resources` per tancar el `PreparedStatement` i el `ResultSet`.**
 - Prova realitzada: **amb H2 en memòria, hem cridat `disconnect()` dues vegades seguides sense error. Una consulta amb la connexió tancada ha donat el missatge «Connexio no disponible. Revisa RA2-ISSUE-02.». Després de reconnectar i inicialitzar l'esquema, la consulta ha tornat a mostrar els tres productes inicials.**
 - Evidència: **[Captura evidencia](evidencies/captura_evidencia_issue08.png)**
-- *Commit* o *pull request*: [**7bd6c44**](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5)
+- *Commit* o *pull request*: **[7bd6c44](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5)**
 - Explicació individual: **[Alex: ...]**
 - Ús d'IA, si n'hi ha hagut: **[]**
+
+### RA2-ISSUE-09 · Transaccions
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Thiago**
+- Problema inicial: **el mètode `registerStockChange()` no feia res. Llançava l'error «RA2-ISSUE-09 pendent» i no es podia registrar cap entrada o sortida d'estoc.**
+- Decisió aplicada: **fer l'operació dins d'una transacció. Guardem l'estat d'`autoCommit` i el desactivem; busquem el producte amb `findProductByName()`; calculem l'estoc nou i, si quedaria negatiu, llancem un error; fem l'`UPDATE` de l'estoc i de la disponibilitat i inserim una fila `ENTRADA` o `SORTIDA` a `inventory_history`. Si tot va bé fem `commit`; si falla qualsevol pas fem `rollback`, i al `finally` sempre restaurem l'`autoCommit` anterior. Així el canvi d'estoc i el registre d'historial es guarden junts o no es guarda cap dels dos.**
+- Canvis fets: **`src/dao/ProductDaoImplJDBC.java`, mètode `registerStockChange()`: hem tret el TODO i el `throw pending(...)` i hem afegit la transacció amb `commit`, `rollback` i la restauració d'`autoCommit`.**
+- Prova realitzada: **des de l'aplicació hem seleccionat «RAM 32GB» (estoc 3) i hem fet una transacció de 2 unitats: surt «Transaccio d'estoc confirmada.» i l'estoc passa a 5. Després hem provat -100 unitats: surt l'error «L'estoc de 'RAM 32GB' no pot quedar negatiu (estoc actual: 5).» i l'estoc continua a 5. Amb l'aplicació tancada, a la consola d'H2 la taula `inventory_history` només té el registre «ENTRADA 2» de la primera prova; de la prova amb error no s'ha guardat res.**
+- Evidència: **[cas correcte](evidencies/issue09_correcte.png)** · **[cas amb error](evidencies/issue09_error.png)** · **[historial](evidencies/issue09_historial.png)**
+- *Commit* o *pull request*: **[3616389](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3616389bdada46d968f6ea772924a8eee78381d7)**
+- Explicació individual: **[Alex: ...] [Thiago: ...]**
+- Ús d'IA, si n'hi ha hagut: **[completeu]**
 
 ## Proves que hem de poder repetir
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
 | --- | --- | --- | --- |
-| Tancament i reconnexió | Connectar a H2, cridar `disconnect()` dues vegades, provar una consulta i tornar a connectar | El segon tancament acaba sense error. La consulta amb la connexió tancada falla de manera controlada. Després de reconnectar i inicialitzar l'esquema, la consulta torna a funcionar. | **[Captura amb l'error i el disconnect](evidencies/captura_evidencia_issue08.png)** |
+| Arrencada del projecte | Executar `Ra2JdbcDemo` amb la configuració per defecte | La connexió s'obre, es creen les taules i es mostra l'inventari. El programa s'atura a «RA2-ISSUE-10 pendent» | **[enllaç]** |
+| Operació de modificació: inserció (RA2-ISSUE-04) | Afegir «GTA VI» (67.00, estoc 6) des de l'aplicació | El producte es desa i apareix en una consulta posterior amb `SELECT * FROM products` | **[captura](evidencies/issue04.png)** |
+| Operació de modificació: actualització (RA2-ISSUE-05) | «RAM 32GB» amb estoc 3: posar-li estoc 0 amb el botó «Estoc» | Queda amb estoc 0 i `available` a `FALSE` (no disponible) | **[abans](evidencies/Captura_evidencia_issue05_1.png)** · **[després](evidencies/Captura_evidencia_issue05_3.png)** |
+| Operació de modificació: eliminació (RA2-ISSUE-06) | Eliminar «SSD 1TB» des de l'aplicació | Surt «Files eliminades: 1» i «SSD 1TB» ja no apareix en la consulta posterior | **[aplicació](evidencies/issue06_app.png)** · **[consulta](evidencies/issue06.png)** |
+| Consulta de dades: inventari (RA2-ISSUE-07) | Executar `Ra2JdbcDemo` amb una base H2 en memòria | Es mostren els tres productes inicials ordenats per nom | **[captura](evidencies/captura_evidencia_issue07proves.png)** |
+| Consulta de dades: cerca per nom (RA2-ISSUE-07) | Inicialitzar l'esquema i cridar `findProductByName("RAM 32GB")` i `findProductByName("Inexistent")` | La primera cerca retorna el producte amb les seves dades i la segona retorna `null` | **[captura 1](evidencies/captura_evidencia_issue07proves2.png)** · **[captura 2](evidencies/captura_evidencia_issue07proves3.png)** |
+| Tancament i reconnexió (RA2-ISSUE-08) | Connectar a H2, cridar `disconnect()` dues vegades, provar una consulta i tornar a connectar | El segon tancament acaba sense error. La consulta amb la connexió tancada falla de manera controlada. Després de reconnectar i inicialitzar l'esquema, la consulta torna a funcionar | **[captura amb l'error i el disconnect](evidencies/captura_evidencia_issue08.png)** |
+| Cas d'error controlat | Base de dades ja creada. Executar amb `-Dcomputercenter.db.password=dolenta` | «Wrong user name or password [28000-224]». El programa mostra l'error i acaba sense excepció | **[enllaç]** |
+| Operació agrupada o transacció (RA2-ISSUE-09) | Des de l'aplicació, «RAM 32GB» amb estoc 3: transacció de 2 unitats i després de -100 unitats | La primera es confirma (estoc 5 i registre «ENTRADA 2» a l'historial). La segona mostra l'error d'estoc negatiu, fa `rollback` i no canvia ni l'estoc ni l'historial | **[cas correcte](evidencies/issue09_correcte.png)** · **[cas amb error](evidencies/issue09_error.png)** · **[historial](evidencies/issue09_historial.png)** |
 
 ## Decisions i dubtes de l'equip
 
 | Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
 | --- | --- | --- | --- | --- |
-| 2026-12-01 | RA2-ISSUE-08 | Què fem amb `conn` després de tancar la connexió? | Assignem `null` a `conn` un cop `close()` acaba correctament. | [7bd6c44](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5) |
+| 2026-11-19 | RA2-ISSUE-02 | Cal carregar el driver d'H2 amb `Class.forName`? | No cal: el driver es registra sol i `DriverManager` el troba per la URL `jdbc:h2:` | [6ab72bd](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/6ab72bd61835367dd467fff59b32ce0fe93a941d) |
+| 2026-11-24 | RA2-ISSUE-03 | Com evitem duplicar productes si `initSchema()` s'executa més d'una vegada? | Comptem les files amb `SELECT COUNT(*)` i només inserim si la taula és buida | [92304de](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/92304de57e831ead2ae4dcb1a52a7bf6cd94efc1) |
+| 2026-11-26 | RA2-ISSUE-04 | Com evitem que un nom amb cometes o un valor de l'usuari trenqui la sentència o permeti injecció SQL? | Fem servir `PreparedStatement` amb `?` i assignem els valors amb `setString`, `setDouble`, `setBoolean` i `setInt` en lloc de concatenar-los | [2d94ca4](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/2d94ca49f92eceb7de36e5cf8d64b46ea1599d65) |
+| 2026-11-26 | RA2-ISSUE-05 | Com fem que un producte sense estoc quedi com a no disponible? | Actualitzem `available` a la mateixa sentència amb el valor `newStock > 0` | [52eecf5](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/52eecf58e3d5b53aa555a080b000fe6f7cf6e7aa) |
+| 2026-11-26 | RA2-ISSUE-06 | Què passa si eliminem un producte que té historial a `inventory_history`? | La clau forana no ho permet (error 23503). Capturem aquest error i llancem un missatge que explica per què no es pot eliminar; el producte no s'esborra | [260b10d](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/260b10d3de462c430706158e3dfd9beaa9cd924a) |
+| 2026-12-01 | RA2-ISSUE-07 | Què ha de passar si el nom cercat no existeix? | Retornem `null` quan `ResultSet.next()` indica que no hi ha cap fila | [9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c243d7d9c8738c8141bb33346e53d6264b) |
+| 2026-12-01 | RA2-ISSUE-08 | Què fem amb `conn` després de tancar la connexió? | Assignem `null` a `conn` un cop `close()` acaba correctament | [7bd6c44](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5) |
+| 2026-12-03 | RA2-ISSUE-09 | Per què restaurem `autoCommit` al `finally` i no després del `commit`? | Perquè el `finally` s'executa tant si la transacció acaba bé com si hi ha `rollback`. Així la connexió sempre torna a l'estat d'abans i les altres operacions del DAO no queden dins d'una transacció oberta | [3616389](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3616389bdada46d968f6ea772924a8eee78381d7) |
 
 ## Ús responsable d'IA
 
+El nivell previst és **IA-1**: podeu usar eines d'IA com a suport per entendre conceptes, formular hipòtesis o revisar una explicació. No substitueixen les proves del projecte ni l'explicació individual.
+
+Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu contrastat amb el projecte i quina decisió final heu pres. No enganxeu una resposta d'IA com si fos una prova de funcionament.
 
 ## Abans de donar la pràctica per preparada
 
