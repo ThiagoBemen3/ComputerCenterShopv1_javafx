@@ -1,12 +1,13 @@
 package dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.SQLFeatureNotSupportedException;
 import java.sql.Statement;
+import java.sql.Types;
 import java.util.ArrayList;
 
 import model.Amount;
@@ -178,8 +179,13 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public boolean evaluateStockAlertWithProcedure(int stock) throws SQLException {
-		// TODO RA2-ISSUE-10: cridar STOCK_ALERT_LIMIT amb CallableStatement i parametre d'entrada.
-		throw pending("RA2-ISSUE-10 pendent: implementa procediment o alias amb CallableStatement.");
+		String sql = "{ ? = call STOCK_ALERT_LIMIT(?) }";
+		try (CallableStatement statement = requireConnection().prepareCall(sql)) {
+			statement.registerOutParameter(1, Types.INTEGER);
+			statement.setInt(2, stock);
+			statement.execute();
+			return statement.getInt(1) == 1;
+		}
 	}
 
 	public static int stockAlertLimit(int stock) {
@@ -192,10 +198,6 @@ public class ProductDaoImplJDBC implements ProductDao {
 				resultSet.getBoolean("available"), resultSet.getInt("stock"));
 		product.setId(resultSet.getInt("id"));
 		return product;
-	}
-
-	private SQLFeatureNotSupportedException pending(String message) {
-		return new SQLFeatureNotSupportedException(message);
 	}
 
 	@SuppressWarnings("unused")
