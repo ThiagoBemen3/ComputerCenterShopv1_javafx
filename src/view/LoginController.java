@@ -13,7 +13,7 @@ public class LoginController {
 		try {
 			ComputerCenterShopFxApp.startSession();
 		} catch (Exception e) {
-			statusLabel.setText("No s'ha pogut obrir la connexio: " + e.getMessage());
+			statusLabel.setText("No s'ha pogut obrir la connexio. " + ErrorMessages.describe(e));
 		}
 	}
 }

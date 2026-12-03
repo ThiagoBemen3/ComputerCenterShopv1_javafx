@@ -203,7 +203,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@SuppressWarnings("unused")
 	private Connection requireConnection() throws SQLException {
 		if (conn == null || conn.isClosed()) {
-			throw new SQLException("Connexio no disponible. Revisa RA2-ISSUE-02.");
+			throw new SQLException("Connexio no disponible. Revisa RA2-ISSUE-02.", "08003");
 		}
 		return conn;
 	}

@@ -172,6 +172,6 @@ public class ShopController {
 	}
 
 	private void showError(Exception e) {
-		statusLabel.setText("Error: " + e.getMessage());
+		statusLabel.setText(ErrorMessages.describe(e));
 	}
 }
