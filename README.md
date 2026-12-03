@@ -269,8 +269,8 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 
 | Prova | Passos | Resultat comprovat | Evidència |
 | --- | --- | --- | --- |
-| Consulta de l'inventari | Executar `Ra2JdbcDemo` amb una base H2 en memòria | Es mostren els tres productes inicials ordenats per nom. La demo continua fins a «RA2-ISSUE-09 pendent». | **[enllaç]** |
-| Cerca per nom | Inicialitzar l'esquema i cridar `findProductByName("RAM 32GB")` i `findProductByName("Inexistent")` | La primera cerca retorna el producte amb les seves dades i la segona retorna `null`. | **[enllaç]** |
+| Consulta de l'inventari | Executar `Ra2JdbcDemo` amb una base H2 en memòria | Es mostren els tres productes inicials ordenats per nom. La demo continua fins a «RA2-ISSUE-09 pendent». | **[evidencies/captura_evidencia_issue07proves.png]** |
+| Cerca per nom | Inicialitzar l'esquema i cridar `findProductByName("RAM 32GB")` i `findProductByName("Inexistent")` | La primera cerca retorna el producte amb les seves dades i la segona retorna `null`. | **[evidencies/captura_evidencia_issue07proves2.png] · [evidencies/captura_evidencia_issue07proves3.png]** |
 
 ## Decisions i dubtes de l'equip
 
@@ -290,7 +290,7 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 - Decisió aplicada: **assignar `null` a `conn` un cop `close()` acaba correctament. Així es pot cridar `disconnect()` més d'un cop sense tornar a tancar la connexió.**
 - Canvis fets: **hem actualitzat `disconnect()` a `src/dao/ProductDaoImplJDBC.java`. Les consultes de la issue 07 ja fan servir `try-with-resources` per tancar el `PreparedStatement` i el `ResultSet`.**
 - Prova realitzada: **amb H2 en memòria, hem cridat `disconnect()` dues vegades seguides sense error. Una consulta amb la connexió tancada ha donat el missatge «Connexio no disponible. Revisa RA2-ISSUE-02.». Després de reconnectar i inicialitzar l'esquema, la consulta ha tornat a mostrar els tres productes inicials.**
-- Evidència: **pendent de captura**
+- Evidència: **[Captura evidencia](evidencies/captura_evidencia_issue08.png)**
 - *Commit* o *pull request*: [**7bd6c44**](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5)
 - Explicació individual: **[Alex: ...]**
 - Ús d'IA, si n'hi ha hagut: **[]**
@@ -299,13 +299,15 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
 | --- | --- | --- | --- |
-| Tancament i reconnexió | Connectar a H2, cridar `disconnect()` dues vegades, provar una consulta i tornar a connectar | El segon tancament acaba sense error. La consulta amb la connexió tancada falla de manera controlada. Després de reconnectar i inicialitzar l'esquema, la consulta torna a funcionar. | **Pendent de captura** |
+| Tancament i reconnexió | Connectar a H2, cridar `disconnect()` dues vegades, provar una consulta i tornar a connectar | El segon tancament acaba sense error. La consulta amb la connexió tancada falla de manera controlada. Després de reconnectar i inicialitzar l'esquema, la consulta torna a funcionar. | **[Captura amb l'error i el disconnect](evidencies/captura_evidencia_issue08.png)** |
 
 ## Decisions i dubtes de l'equip
 
 | Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
 | --- | --- | --- | --- | --- |
 | 2026-12-01 | RA2-ISSUE-08 | Què fem amb `conn` després de tancar la connexió? | Assignem `null` a `conn` un cop `close()` acaba correctament. | [7bd6c44](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5) |
+
+## Ús responsable d'IA
 
 
 ## Abans de donar la pràctica per preparada
