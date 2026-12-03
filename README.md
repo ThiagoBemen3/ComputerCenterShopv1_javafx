@@ -56,8 +56,8 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 - [X] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
 - [X] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
-- [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
-- [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
+- [X] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
+- [X] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
 ### M4 · Documentació i tancament
 
@@ -185,19 +185,46 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
 - Ús d'IA, si n'hi ha hagut: **[completeu]**
 
+### RA2-ISSUE-10 · Procediment amb paràmetres
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Thiago**
+- Problema inicial: **el mètode `evaluateStockAlertWithProcedure()` no feia cap crida. Llançava l'error «RA2-ISSUE-10 pendent», el botó «Alerta procediment» de l'aplicació no funcionava i `Ra2JdbcDemo` s'aturava abans d'acabar.**
+- Decisió aplicada: **cridar l'àlies `STOCK_ALERT_LIMIT`, que ja es crea a `initSchema()`, amb un `CallableStatement` i la sintaxi `{ ? = call STOCK_ALERT_LIMIT(?) }`. El primer `?` és el resultat i el registrem amb `registerOutParameter(1, Types.INTEGER)`; el segon és l'estoc, que assignem amb `setInt(2, stock)`. Després d'`execute()` llegim el resultat amb `getInt(1)` i retornem `true` si val 1. La regla (alerta si l'estoc és menor que 5) és a la funció `stockAlertLimit`, que H2 executa a través de l'àlies; el mètode només fa la crida JDBC i interpreta el resultat. Fem servir `try-with-resources` perquè el `CallableStatement` es tanqui sol.**
+- Canvis fets: **`src/dao/ProductDaoImplJDBC.java`, mètode `evaluateStockAlertWithProcedure()`: hem tret el TODO i el `throw pending(...)` i hem afegit la crida amb `CallableStatement`. Com que ja no quedava cap mètode pendent, hem eliminat el mètode `pending()` i l'import de `SQLFeatureNotSupportedException`.**
+- Prova realitzada: **des de l'aplicació hem posat «RAM 32GB» amb estoc 5 i hem premut «Alerta procediment»: surt «Estoc suficient per a RAM 32GB». Després li hem posat estoc 4 i surt «Alerta d'estoc per a RAM 32GB». En una prova separada hem provat els valors 0, 3, 4, 5 i 8: 0, 3 i 4 donen alerta (`true`) i 5 i 8 no (`false`). `Ra2JdbcDemo` ja arriba al final i mostra «Alerta d'estoc per a Dock USB-C: true».**
+- Evidència: **[estoc suficient](evidencies/issue10_suficient.png)** · **[alerta](evidencies/issue10_alerta.png)**
+- *Commit* o *pull request*: **[889c616](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/889c616008d68c3faceebb6a58d539b662c082e5)**
+- Explicació individual: **[Alex: ...] [Thiago: ...]**
+- Ús d'IA, si n'hi ha hagut: **[completeu]**
+
+### RA2-ISSUE-11 · Errors de connexió i operacions
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Thiago**
+- Problema inicial: **tots els errors arribaven a la finestra amb el mateix format («Error: » i el missatge), i l'usuari no podia saber si havia fallat la connexió, l'SQL, les dades o l'operació. A més, si la connexió s'obria però `initSchema()` fallava, el servei no la tancava i la base de dades quedava bloquejada.**
+- Decisió aplicada: **crear la classe `ErrorMessages`, que posa davant del missatge el tipus d'error: «Error de connexio» (SQLState que comença per 08 o 28, o base de dades en ús o inexistent), «Error SQL» (la resta d'errors amb SQLState), «Error de dades» (números mal escrits o camps buits) i «Error en l'operacio» (errors de les nostres comprovacions, com l'estoc negatiu). No amaguem la causa: sempre es mostra el missatge original i el SQLState. Al constructor de `ProductJdbcService`, si `initSchema()` falla després d'obrir la connexió, cridem `disconnect()` abans de tornar a llançar l'error. L'error de connexió no disponible ara porta l'SQLState 08003.**
+- Canvis fets: **`src/view/ErrorMessages.java` (classe nova); `src/view/ShopController.java`, mètode `showError()`, i `src/view/LoginController.java`, mètode `handleConnect()`, que ara fan servir `ErrorMessages`; `src/service/ProductJdbcService.java`, constructor; `src/dao/ProductDaoImplJDBC.java`, mètode `requireConnection()`.**
+- Prova realitzada: **amb la propietat `-Dcomputercenter.db.url=jdbc:h2x:./data/no_existeix`, en prémer «Connectar» surt «Error de connexio: No suitable driver found ... [SQLState 08001]» i l'aplicació no es tanca. A la finestra principal, inserir «RAM 32GB», que ja existeix, dona «Error SQL: Unique index or primary key violation ... [SQLState 23505]»; escriure «abc» a l'estoc dona «Error de dades: cal escriure un numero valid»; i una transacció de -100 unitats dona «Error en l'operacio: L'estoc de 'RAM 32GB' no pot quedar negatiu (estoc actual: 4).». També hem comprovat que, si `initSchema()` falla, el servei tanca la connexió que havia obert.**
+- Evidència: **[connexió](evidencies/issue11_connexio.png)** · **[SQL](evidencies/issue11_sql.png)** · **[dades](evidencies/issue11_dades.png)** · **[operació](evidencies/issue11_operacio.png)**
+- *Commit* o *pull request*: **[3b7a6a1](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3b7a6a1bebe0ec2cd0b24790b0c0b7e6f9681a04)**
+- Explicació individual: **[Alex: ...] [Thiago: ...]**
+- Ús d'IA, si n'hi ha hagut: **[completeu]**
+
 ## Proves que hem de poder repetir
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
 | --- | --- | --- | --- |
-| Arrencada del projecte | Executar `Ra2JdbcDemo` amb la configuració per defecte | La connexió s'obre, es creen les taules i es mostra l'inventari. El programa s'atura a «RA2-ISSUE-10 pendent» | **[enllaç]** |
+| Arrencada del projecte | Executar `Ra2JdbcDemo` amb la configuració per defecte | La connexió s'obre, es creen les taules i es mostra l'inventari. La demo arriba al final: mostra el producte consultat, «Alerta d'estoc per a Dock USB-C: true» i l'inventari final | **[enllaç]** |
 | Operació de modificació: inserció (RA2-ISSUE-04) | Afegir «GTA VI» (67.00, estoc 6) des de l'aplicació | El producte es desa i apareix en una consulta posterior amb `SELECT * FROM products` | **[captura](evidencies/issue04.png)** |
 | Operació de modificació: actualització (RA2-ISSUE-05) | «RAM 32GB» amb estoc 3: posar-li estoc 0 amb el botó «Estoc» | Queda amb estoc 0 i `available` a `FALSE` (no disponible) | **[abans](evidencies/Captura_evidencia_issue05_1.png)** · **[després](evidencies/Captura_evidencia_issue05_3.png)** |
 | Operació de modificació: eliminació (RA2-ISSUE-06) | Eliminar «SSD 1TB» des de l'aplicació | Surt «Files eliminades: 1» i «SSD 1TB» ja no apareix en la consulta posterior | **[aplicació](evidencies/issue06_app.png)** · **[consulta](evidencies/issue06.png)** |
 | Consulta de dades: inventari (RA2-ISSUE-07) | Executar `Ra2JdbcDemo` amb una base H2 en memòria | Es mostren els tres productes inicials ordenats per nom | **[captura](evidencies/captura_evidencia_issue07proves.png)** |
 | Consulta de dades: cerca per nom (RA2-ISSUE-07) | Inicialitzar l'esquema i cridar `findProductByName("RAM 32GB")` i `findProductByName("Inexistent")` | La primera cerca retorna el producte amb les seves dades i la segona retorna `null` | **[captura 1](evidencies/captura_evidencia_issue07proves2.png)** · **[captura 2](evidencies/captura_evidencia_issue07proves3.png)** |
 | Tancament i reconnexió (RA2-ISSUE-08) | Connectar a H2, cridar `disconnect()` dues vegades, provar una consulta i tornar a connectar | El segon tancament acaba sense error. La consulta amb la connexió tancada falla de manera controlada. Després de reconnectar i inicialitzar l'esquema, la consulta torna a funcionar | **[captura amb l'error i el disconnect](evidencies/captura_evidencia_issue08.png)** |
-| Cas d'error controlat | Base de dades ja creada. Executar amb `-Dcomputercenter.db.password=dolenta` | «Wrong user name or password [28000-224]». El programa mostra l'error i acaba sense excepció | **[enllaç]** |
+| Cas d'error controlat (RA2-ISSUE-11) | Executar l'aplicació amb `-Dcomputercenter.db.url=jdbc:h2x:./data/no_existeix` i prémer «Connectar». Després, amb la URL correcta, provar un nom repetit, «abc» a l'estoc i una transacció de -100 unitats | Cada error indica el tipus (connexió, SQL, dades o operació), manté el missatge tècnic i el SQLState, i l'aplicació continua oberta | **[connexió](evidencies/issue11_connexio.png)** · **[SQL](evidencies/issue11_sql.png)** · **[dades](evidencies/issue11_dades.png)** · **[operació](evidencies/issue11_operacio.png)** |
 | Operació agrupada o transacció (RA2-ISSUE-09) | Des de l'aplicació, «RAM 32GB» amb estoc 3: transacció de 2 unitats i després de -100 unitats | La primera es confirma (estoc 5 i registre «ENTRADA 2» a l'historial). La segona mostra l'error d'estoc negatiu, fa `rollback` i no canvia ni l'estoc ni l'historial | **[cas correcte](evidencies/issue09_correcte.png)** · **[cas amb error](evidencies/issue09_error.png)** · **[historial](evidencies/issue09_historial.png)** |
+| Procediment amb paràmetres (RA2-ISSUE-10) | Des de l'aplicació, «RAM 32GB» amb estoc 5 i després amb estoc 4: prémer «Alerta procediment» | Amb estoc 5 surt «Estoc suficient per a RAM 32GB» i amb estoc 4 surt «Alerta d'estoc per a RAM 32GB» | **[estoc suficient](evidencies/issue10_suficient.png)** · **[alerta](evidencies/issue10_alerta.png)** |
 
 ## Decisions i dubtes de l'equip
 
@@ -211,6 +238,8 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | 2026-12-01 | RA2-ISSUE-07 | Què ha de passar si el nom cercat no existeix? | Retornem `null` quan `ResultSet.next()` indica que no hi ha cap fila | [9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c243d7d9c8738c8141bb33346e53d6264b) |
 | 2026-12-01 | RA2-ISSUE-08 | Què fem amb `conn` després de tancar la connexió? | Assignem `null` a `conn` un cop `close()` acaba correctament | [7bd6c44](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5) |
 | 2026-12-03 | RA2-ISSUE-09 | Per què restaurem `autoCommit` al `finally` i no després del `commit`? | Perquè el `finally` s'executa tant si la transacció acaba bé com si hi ha `rollback`. Així la connexió sempre torna a l'estat d'abans i les altres operacions del DAO no queden dins d'una transacció oberta | [3616389](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3616389bdada46d968f6ea772924a8eee78381d7) |
+| 2026-12-03 | RA2-ISSUE-10 | Com sabem si la funció `STOCK_ALERT_LIMIT` indica alerta? | Registrem el primer paràmetre com a sortida (`Types.INTEGER`), assignem l'estoc al segon i retornem `true` quan el resultat és 1 | [889c616](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/889c616008d68c3faceebb6a58d539b662c082e5) |
+| 2026-12-03 | RA2-ISSUE-11 | Com fem que l'error sigui comprensible sense amagar la causa tècnica? | Posem davant el tipus d'error (connexió, SQL, dades o operació) i mantenim el missatge original i el SQLState. Si `initSchema()` falla, tanquem la connexió abans de llançar l'error | [3b7a6a1](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3b7a6a1bebe0ec2cd0b24790b0c0b7e6f9681a04) |
 
 ## Ús responsable d'IA
 
