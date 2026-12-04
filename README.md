@@ -61,7 +61,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M4 · Documentació i tancament
 
-- [ ] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
+- [X] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
 - [ ] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
 
 ## Registre de treball
@@ -118,7 +118,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[captura](evidencies/issue04.png)**
 - *Commit* o *pull request*: **[2d94ca4](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/2d94ca49f92eceb7de36e5cf8d64b46ea1599d65)**
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
-- Ús d'IA, si n'hi ha hagut: **[completeu]**
+- Ús d'IA, si n'hi ha hagut: **No hem utilitzat**
 
 ### RA2-ISSUE-05 · Actualització d'estoc
 
@@ -157,7 +157,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[captura de l'aplicació](evidencies/captura_evidencia_issue07.png)**
 - *Commit* o *pull request*: **[9c9322c](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/9c9322c243d7d9c8738c8141bb33346e53d6264b)**
 - Explicació individual: **[Alex]**
-- Ús d'IA, si n'hi ha hagut: **[]**
+- Ús d'IA, si n'hi ha hagut: **No hem utilitzat**
 
 ### RA2-ISSUE-08 · Tancament de recursos
 
@@ -170,7 +170,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[Captura evidencia](evidencies/captura_evidencia_issue08.png)**
 - *Commit* o *pull request*: **[7bd6c44](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/7bd6c44a21e47db400ad7394fde9df9ee9ac65f5)**
 - Explicació individual: **[Alex: ...]**
-- Ús d'IA, si n'hi ha hagut: **[]**
+- Ús d'IA, si n'hi ha hagut: **Ajuda per a entendre bè el que es demana de forma correcte**
 
 ### RA2-ISSUE-09 · Transaccions
 
@@ -183,7 +183,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[cas correcte](evidencies/issue09_correcte.png)** · **[cas amb error](evidencies/issue09_error.png)** · **[historial](evidencies/issue09_historial.png)**
 - *Commit* o *pull request*: **[3616389](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3616389bdada46d968f6ea772924a8eee78381d7)**
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
-- Ús d'IA, si n'hi ha hagut: **[completeu]**
+- Ús d'IA, si n'hi ha hagut: **Ajuda amb la implementació del mètode**
 
 ### RA2-ISSUE-10 · Procediment amb paràmetres
 
@@ -196,7 +196,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[estoc suficient](evidencies/issue10_suficient.png)** · **[alerta](evidencies/issue10_alerta.png)**
 - *Commit* o *pull request*: **[889c616](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/889c616008d68c3faceebb6a58d539b662c082e5)**
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
-- Ús d'IA, si n'hi ha hagut: **[completeu]**
+- Ús d'IA, si n'hi ha hagut: **No hem utilitzat**
 
 ### RA2-ISSUE-11 · Errors de connexió i operacions
 
@@ -209,7 +209,20 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[connexió](evidencies/issue11_connexio.png)** · **[SQL](evidencies/issue11_sql.png)** · **[dades](evidencies/issue11_dades.png)** · **[operació](evidencies/issue11_operacio.png)**
 - *Commit* o *pull request*: **[3b7a6a1](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3b7a6a1bebe0ec2cd0b24790b0c0b7e6f9681a04)**
 - Explicació individual: **[Alex: ...] [Thiago: ...]**
-- Ús d'IA, si n'hi ha hagut: **[completeu]**
+- Ús d'IA, si n'hi ha hagut: **Ajuda amb la implementació de la classe**
+
+### RA2-ISSUE-12 · Documentar l'execució i la configuració
+
+- Estat: **documentació afegida i demo JDBC comprovada. Captura pendent.**
+- Persona que l'ha iniciat: **Alex**
+- Problema inicial: **el README indicava com executar la demo a Eclipse. Faltaven els passos per obrir la botiga i per configurar una altra base de dades.**
+- Decisió aplicada: **documentar la configuració per defecte amb H2 local i una alternativa en memòria per provar la demo amb una base nova.**
+- Canvis fets: **hem afegit al README els requisits, els passos d'execució i les propietats de connexió.**
+- Prova realitzada: **hem executat `Ra2JdbcDemo` en una carpeta temporal amb la configuració per defecte i s'ha creat `data/computercenter_v1_starter.mv.db`. També l'hem executat amb H2 en memòria. En les dues proves es mostren l'inventari inicial, l'alerta d'estoc del Dock USB-C i l'inventari final.**
+- Evidència: **[Captura de l'execució](evidencies/captura_evidencia_issue12.png)**
+- *Commit* o *pull request*: [5e190e3](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/5e190e37a7859c284f24d2eb07af3eb110bde6ba)
+- Explicació individual: **[Alex: ...]**
+- Ús d'IA, si n'hi ha hagut: **No hem utilitzat**
 
 ## Proves que hem de poder repetir
 
@@ -225,6 +238,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | Cas d'error controlat (RA2-ISSUE-11) | Executar l'aplicació amb `-Dcomputercenter.db.url=jdbc:h2x:./data/no_existeix` i prémer «Connectar». Després, amb la URL correcta, provar un nom repetit, «abc» a l'estoc i una transacció de -100 unitats | Cada error indica el tipus (connexió, SQL, dades o operació), manté el missatge tècnic i el SQLState, i l'aplicació continua oberta | **[connexió](evidencies/issue11_connexio.png)** · **[SQL](evidencies/issue11_sql.png)** · **[dades](evidencies/issue11_dades.png)** · **[operació](evidencies/issue11_operacio.png)** |
 | Operació agrupada o transacció (RA2-ISSUE-09) | Des de l'aplicació, «RAM 32GB» amb estoc 3: transacció de 2 unitats i després de -100 unitats | La primera es confirma (estoc 5 i registre «ENTRADA 2» a l'historial). La segona mostra l'error d'estoc negatiu, fa `rollback` i no canvia ni l'estoc ni l'historial | **[cas correcte](evidencies/issue09_correcte.png)** · **[cas amb error](evidencies/issue09_error.png)** · **[historial](evidencies/issue09_historial.png)** |
 | Procediment amb paràmetres (RA2-ISSUE-10) | Des de l'aplicació, «RAM 32GB» amb estoc 5 i després amb estoc 4: prémer «Alerta procediment» | Amb estoc 5 surt «Estoc suficient per a RAM 32GB» i amb estoc 4 surt «Alerta d'estoc per a RAM 32GB» | **[estoc suficient](evidencies/issue10_suficient.png)** · **[alerta](evidencies/issue10_alerta.png)** |
+| Configuració alternativa (RA2-ISSUE-12) | Executar `Ra2JdbcDemo` amb els arguments d'H2 en memòria indicats a la guia | Es mostren tres productes a l'inventari inicial i quatre a l'inventari final | **[Captura de l'execució](evidencies/captura_evidencia_issue12.png)** |
 
 ## Decisions i dubtes de l'equip
 
@@ -240,6 +254,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | 2026-12-03 | RA2-ISSUE-09 | Per què restaurem `autoCommit` al `finally` i no després del `commit`? | Perquè el `finally` s'executa tant si la transacció acaba bé com si hi ha `rollback`. Així la connexió sempre torna a l'estat d'abans i les altres operacions del DAO no queden dins d'una transacció oberta | [3616389](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3616389bdada46d968f6ea772924a8eee78381d7) |
 | 2026-12-03 | RA2-ISSUE-10 | Com sabem si la funció `STOCK_ALERT_LIMIT` indica alerta? | Registrem el primer paràmetre com a sortida (`Types.INTEGER`), assignem l'estoc al segon i retornem `true` quan el resultat és 1 | [889c616](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/889c616008d68c3faceebb6a58d539b662c082e5) |
 | 2026-12-03 | RA2-ISSUE-11 | Com fem que l'error sigui comprensible sense amagar la causa tècnica? | Posem davant el tipus d'error (connexió, SQL, dades o operació) i mantenim el missatge original i el SQLState. Si `initSchema()` falla, tanquem la connexió abans de llançar l'error | [3b7a6a1](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3b7a6a1bebe0ec2cd0b24790b0c0b7e6f9681a04) |
+| 2026-12-04 | RA2-ISSUE-12 | Com podem provar la demo sense modificar l'inventari local? | Fem servir una URL `jdbc:h2:mem:` als arguments de la JVM | [5e190e3](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/5e190e37a7859c284f24d2eb07af3eb110bde6ba) |
 
 ## Ús responsable d'IA
 
