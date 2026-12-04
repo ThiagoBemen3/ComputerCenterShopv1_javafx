@@ -220,7 +220,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Canvis fets: **hem afegit al README els requisits, els passos d'execució i les propietats de connexió.**
 - Prova realitzada: **hem executat `Ra2JdbcDemo` en una carpeta temporal amb la configuració per defecte i s'ha creat `data/computercenter_v1_starter.mv.db`. També l'hem executat amb H2 en memòria. En les dues proves es mostren l'inventari inicial, l'alerta d'estoc del Dock USB-C i l'inventari final.**
 - Evidència: **[Captura de l'execució](evidencies/captura_evidencia_issue12.png)**
-- *Commit* o *pull request*: **pendent de commit**
+- *Commit* o *pull request*: [5e190e3](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/5e190e37a7859c284f24d2eb07af3eb110bde6ba)
 - Explicació individual: **[Alex: ...]**
 - Ús d'IA, si n'hi ha hagut: **No hem utilitzat**
 
@@ -254,7 +254,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | 2026-12-03 | RA2-ISSUE-09 | Per què restaurem `autoCommit` al `finally` i no després del `commit`? | Perquè el `finally` s'executa tant si la transacció acaba bé com si hi ha `rollback`. Així la connexió sempre torna a l'estat d'abans i les altres operacions del DAO no queden dins d'una transacció oberta | [3616389](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3616389bdada46d968f6ea772924a8eee78381d7) |
 | 2026-12-03 | RA2-ISSUE-10 | Com sabem si la funció `STOCK_ALERT_LIMIT` indica alerta? | Registrem el primer paràmetre com a sortida (`Types.INTEGER`), assignem l'estoc al segon i retornem `true` quan el resultat és 1 | [889c616](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/889c616008d68c3faceebb6a58d539b662c082e5) |
 | 2026-12-03 | RA2-ISSUE-11 | Com fem que l'error sigui comprensible sense amagar la causa tècnica? | Posem davant el tipus d'error (connexió, SQL, dades o operació) i mantenim el missatge original i el SQLState. Si `initSchema()` falla, tanquem la connexió abans de llançar l'error | [3b7a6a1](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/3b7a6a1bebe0ec2cd0b24790b0c0b7e6f9681a04) |
-| 2026-12-04 | RA2-ISSUE-12 | Com podem provar la demo sense modificar l'inventari local? | Fem servir una URL `jdbc:h2:mem:` als arguments de la JVM | **Pendent de commit** |
+| 2026-12-04 | RA2-ISSUE-12 | Com podem provar la demo sense modificar l'inventari local? | Fem servir una URL `jdbc:h2:mem:` als arguments de la JVM | [5e190e3](https://github.com/ThiagoBemen3/ComputerCenterShopv1_javafx/commit/5e190e37a7859c284f24d2eb07af3eb110bde6ba) |
 
 ## Ús responsable d'IA
 
